@@ -357,3 +357,4 @@ section.area { padding: 0; margin-top: 48px; scroll-margin-top: 110px; }
 .cform .fnote { margin: 0; font-size: 13px; opacity: .85; }
 .prose p { line-height: 1.7; margin: 0 0 14px; }
 @media (max-width: 640px) { .cform .frow { grid-template-columns: 1fr; } }
+.nav .menu a, .nav .logo { white-space: nowrap; }
