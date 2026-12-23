@@ -1,5 +1,5 @@
 (function () {
-  var chips = document.querySelectorAll(".fchip"), rows = document.querySelectorAll(".crow[data-cat]");
+  var chips = document.querySelectorAll(".fchip"), rows = document.querySelectorAll("[data-cat]");
   chips.forEach(function (c) {
     c.addEventListener("click", function () {
       chips.forEach(function (x) { x.classList.remove("on"); });

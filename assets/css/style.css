@@ -341,3 +341,19 @@ section.area { padding: 0; margin-top: 48px; scroll-margin-top: 110px; }
 @media (prefers-reduced-motion: reduce) {
   .hero .pill, .hero h1, .hero .tools, .hero .cta, .hero .social, .hero .photo { opacity: 1; }
 }
+.cgroup { margin: 18px 0 2px; font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold); }
+.cgroup:first-child { margin-top: 0; }
+.cgroup span { color: var(--muted, #a9a399); font-weight: 600; margin-left: 6px; }
+.cgroup.hide { display: none; }
+.cform { max-width: 680px; margin: 42px auto 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: grid; gap: 14px; }
+.cform h3 { margin: 0 0 4px; }
+.cform .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cform label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.cform input, .cform select, .cform textarea { font: inherit; font-weight: 400; color: inherit; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.cform select option { color: #150b12; }
+.cform .hp { position: absolute; left: -9999px; }
+.cform button { justify-self: start; }
+.cform .fnote { margin: 0; font-size: 13px; opacity: .85; }
+.prose p { line-height: 1.7; margin: 0 0 14px; }
+@media (max-width: 640px) { .cform .frow { grid-template-columns: 1fr; } }
