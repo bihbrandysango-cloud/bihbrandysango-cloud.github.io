@@ -154,11 +154,12 @@
     e.preventDefault();
     if (f._honey.value) return;
     var b = f.querySelector("button"); b.disabled = true; b.textContent = "Envoi...";
-    fetch("https://formsubmit.co/ajax/bihbrandy15@gmail.com", { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(f) })
+    var ctl = new AbortController(), t1 = setTimeout(function () { st.textContent = "Envoi en cours, cela peut prendre jusqu'à une minute sur une connexion lente..."; }, 8000), t2 = setTimeout(function () { ctl.abort(); }, 60000);
+    fetch("https://formsubmit.co/ajax/bihbrandy15@gmail.com", { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(f), signal: ctl.signal })
       .then(function (r) { return r.json(); })
       .then(function (d) { if (String(d.success) === "true") { f.reset(); st.textContent = "Merci. Votre message est envoyé ; je réponds sous deux jours ouvrés."; } else if (/activ/i.test(d.message || "")) { st.textContent = "Ce formulaire est en cours d’activation. Réessayez plus tard ou écrivez-moi à bihbrandy15@gmail.com."; } else { throw new Error("failed"); } })
       .catch(function () { st.innerHTML = 'Désolée, l\'envoi a échoué. Écrivez-moi à <a class="inl" href="mailto:bihbrandy15@gmail.com">bihbrandy15@gmail.com</a>.'; })
-      .finally(function () { b.disabled = false; b.textContent = "Envoyer"; });
+      .finally(function () { clearTimeout(t1); clearTimeout(t2); b.disabled = false; b.textContent = "Envoyer"; });
   });
 })();
 </script>

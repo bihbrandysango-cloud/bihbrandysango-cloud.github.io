@@ -80,14 +80,15 @@
     e.preventDefault();
     if (f._honey.value) return;
     var b = f.querySelector("button"); b.disabled = true; b.textContent = "Sending...";
-    fetch("https://formsubmit.co/ajax/bihbrandy15@gmail.com", { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(f) })
+    var ctl = new AbortController(), t1 = setTimeout(function () { st.textContent = "Still sending, this can take up to a minute on a slow connection..."; }, 8000), t2 = setTimeout(function () { ctl.abort(); }, 60000);
+    fetch("https://formsubmit.co/ajax/bihbrandy15@gmail.com", { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(f), signal: ctl.signal })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (String(d.success) === "true") { f.reset(); st.textContent = "Thank you. Your message is on its way, and I reply within two working days."; }
         else if (/activ/i.test(d.message || "")) { st.textContent = "This form is being switched on. Please try again later or email me at bihbrandy15@gmail.com."; } else { throw new Error("failed"); }
       })
       .catch(function () { st.innerHTML = 'Sorry, that did not send. Please email me at <a class="inl" href="mailto:bihbrandy15@gmail.com">bihbrandy15@gmail.com</a>.'; })
-      .finally(function () { b.disabled = false; b.textContent = "Send message"; });
+      .finally(function () { clearTimeout(t1); clearTimeout(t2); b.disabled = false; b.textContent = "Send message"; });
   });
 })();
 </script>
